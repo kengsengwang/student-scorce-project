@@ -1,0 +1,6 @@
+pandas
+numpy
+scikit-learn
+pyyaml
+joblib
+xgboost>=1.7.0

@@ -1,29 +1,37 @@
-# Project configuration for Student Score Prediction
-# Update the path below if your DB is elsewhere.
+# Project configuration for Student Score Prediction (Task 2)
+
 data:
+  # --- Input data sources ---
   sqlite_db_path: "C:/Users/DELL/Documents/student_scorce_project/data/score.db"
   table_name: "score"
-  target: "final_test"
+  csv_path: "C:/Users/DELL/Documents/student_scorce_project/data/student_scores.csv"
+
+  # --- Supervised learning target ---
+  target: "final_test"          # numeric score 32–100
+  target_type: "regression"     # <== IMPORTANT: treat as regression
+
+  # --- Train/validation split ---
   test_size: 0.2
   random_state: 42
 
 features:
-  # Categorical columns to one-hot encode (only those present will be used)
+  # Columns expected from the raw table (only present ones will be used)
   categoricals: ["direct_admission","CCA","learning_style","tuition","gender","mode_of_transport","bag_color"]
-  # Numeric columns expected (present subset is used)
   numerics: ["number_of_siblings","n_male","n_female","age","hours_per_week","attendance_rate"]
 
 engineering:
+  # Feature engineering switches used in preprocessing
   make_sleep_minutes: true
   make_class_features: true
 
 models:
-  # Choose which models to train
-  train_linear: true
-  train_random_forest: true
-  train_xgboost: true
+  # Flags your code can read if needed
+  train_linear: true            # LinearRegression (key: lr)
+  train_random_forest: true     # RandomForestRegressor (key: rf)
+  train_xgboost: false          # Set true only if XGBoost regressor is wired in main.py
 
 paths:
+  # Artifacts and outputs
   artifacts_dir: "artifacts"
   model_dir: "artifacts/models"
   report_dir: "artifacts/reports"

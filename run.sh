@@ -1,33 +1,34 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -e
+
+ENV_NAME="scoreenv"
 
 echo "======================================="
-echo " Step 0: Activate env (py311env)"
+echo " Step 0: Activate env ($ENV_NAME)"
 echo "======================================="
-# If your prompt already shows (py311env), this is harmless.
-source /c/Users/DELL/miniforge3/Scripts/activate py311env
+
+# Activate conda env (Git Bash on Windows)
+source "$HOME/miniforge3/Scripts/activate" "$ENV_NAME"
+
 python -V
+echo
 
 echo "======================================="
 echo " Step 1: Preprocess"
 echo "======================================="
 python main.py --config config.yaml preprocess
+echo
 
 echo "======================================="
 echo " Step 2: Train all models"
 echo "======================================="
 python main.py --config config.yaml train-all
+echo
 
 echo "======================================="
-echo " Step 3: Predict with best (rf)"
-echo "======================================="
-python main.py --config config.yaml predict --model rf --out_csv artifacts/preds_rf.csv
-
-echo "======================================="
-echo " Step 4: Evaluate (summary table)"
+echo " Step 3: Evaluate models"
 echo "======================================="
 python main.py --config config.yaml evaluate
+echo
 
-echo "======================================="
-echo " Done!  See ./artifacts for outputs."
-echo "======================================="
+echo "✅ Pipeline finished."

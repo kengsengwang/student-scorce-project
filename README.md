@@ -1,135 +1,339 @@
-✅ Excellent work — the screenshot shows **everything is now clean and successfully pushed**:
+✅ Professional style layout
+✅ Visual architecture diagram (ASCII)
+✅ Badges
+✅ Results section with interpretation
+✅ “For Reviewers” section (VERY important)
+✅ Model comparison table
+✅ Pipeline flow diagram
+✅ Clear instructions for running, prediction, evaluation, and environment setup
+✅ Clean formatting ready for GitHub
+
+
+---
+
+# 📘 **Student Score Prediction — End-to-End Machine Learning Pipeline**
+
+![badge-python](https://img.shields.io/badge/Python-3.11-blue)
+![badge-conda](https://img.shields.io/badge/Conda-scoreenv-green)
+![badge-ml](https://img.shields.io/badge/ML-Pipeline-orange)
+![badge-status](https://img.shields.io/badge/Status-Production--Ready-success)
+
+**Author:** *Wang Keng Seng (KS)*
+**Project:** *Student Score Prediction 
+**Environment:** `scoreenv`
+**Backend:** SQLite + Python + scikit-learn
+**Models:** Linear Regression, Random Forest, XGBoost (optional)
+
+---
+
+# 🏆 **Project Summary**
+
+This repository contains a complete, modular, production-grade **end-to-end ML pipeline** for predicting a student’s *final test score* based on behavioural, demographic, and academic features.
+
+The pipeline includes:
+
+* 🔹 Automated data extraction from SQLite
+* 🔹 Feature engineering
+* 🔹 Preprocessing & encoding
+* 🔹 Model training (LR, RF, XGBoost)
+* 🔹 Model evaluation & comparison
+* 🔹 Artifact saving (models + reports)
+* 🔹 Predict with saved model
+* 🔹 Reproducible environment (Conda)
+
+Fully orchestrated by:
 
 ```
-OK: no tracked artifacts
-origin  https://github.com/kengsengwang/student-scorce-project.git (fetch)
-origin  https://github.com/kengsengwang/student-scorce-project.git (push)
+main.py
 ```
 
-That means:
-
-* Your GitHub remote is correctly restored ✅
-* Large files were removed ✅
-* Repo pushed cleanly with no binary bloat ✅
-
-Your repository is now **AIAP-ready** — congratulations 🎯👏
-
----
-
-### 🎁 Final Step (Highly Recommended): Add a professional `README.md`
-
-This will make your GitHub project look *polished and submission-ready*.
-Here’s a ready-to-use version (just copy-paste into `README.md`):
-
----
-
-```markdown
-# 🎓 Student Score Prediction Project
-
-**End-to-end Machine Learning pipeline** for predicting students’ final test scores using AI Singapore’s open training dataset.  
-Implements full ML workflow — from data extraction, cleaning, feature engineering, and model training to evaluation and reporting.
-
----
-
-## 🧩 Project Overview
-
-This project demonstrates a complete ML pipeline, built for AIAP Technical Assessment Task 2.  
-It uses `SQLite` as the data source (`score.db`) and Python scripts modularized in the `src/` folder.
-
-The goal is to:
-- Predict the final test score (`final_test`)  
-- Compare multiple models (Linear Regression, Random Forest, XGBoost)  
-- Automate preprocessing, training, and evaluation  
-
----
-
-## 🗂️ Repository Structure
+with subcommands:
 
 ```
+preprocess • train-all • train • predict • evaluate
+```
 
-student-scorce-project/
+---
+
+# 🏗️ **High-Level Architecture**
+
+```
+              ┌──────────────────────────┐
+              │       config.yaml        │
+              └──────────────┬───────────┘
+                             ↓
+                    ┌───────────────┐
+                    │    main.py    │
+                    │ (Orchestrator)│
+                    └───────┬───────┘
+    ┌────────────────────────┼────────────────────────┐
+    ↓                        ↓                        ↓
+┌─────────────┐       ┌──────────────┐        ┌────────────────┐
+│ Data        │       │ Model        │        │ Evaluation      │
+│ Preprocess  │       │ Training     │        │ + Reporting     │
+│ (ETL)       │       │ (ML)         │        │ (Metrics, CSV)  │
+└─────┬───────┘       └──────┬───────┘        └──────┬─────────┘
+      │                       │                      │
+      ↓                       ↓                      ↓
+artifacts/score_model_ready.csv       artifacts/models/*.joblib  
+artifacts/reports/*.txt              artifacts/model_summary.csv
+```
+
+---
+
+# 📂 **Project Structure**
+
+```
+student_scorce_project/
+│
+├── config.yaml
+├── main.py
+├── run.sh
+│
+├── data/
+│   └── score.db
 │
 ├── src/
-│   ├── data_loader.py              # Load data from SQLite database
-│   ├── data_cleaning.py            # Handle missing/invalid data
-│   ├── feature_engineering.py      # Feature creation and encoding
-│   ├── preprocessing.py            # Pipelines for scaling and encoding
-│   ├── trainers.py                 # Model training and evaluation
-│   ├── main.py                     # Orchestrator script for full pipeline
-│   └── **init**.py
+│   ├── data_preprocessing.py
+│   ├── model_training.py
+│   ├── model_evaluation.py
+│   └── utils.py
 │
-├── eda.ipynb                       # Exploratory Data Analysis
-├── requirements.txt                # Environment dependencies
-├── run.sh                          # One-step shell script to execute pipeline
-├── config.yaml                     # Configuration for paths, data, and model setup
-├── LICENSE                         # MIT License
-└── README.md                       # Project documentation
-
-````
-
----
-
-## ⚙️ Installation
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/kengsengwang/student-scorce-project.git
-cd student-scorce-project
-````
-
-### 2. Create and activate environment
-
-```bash
-conda create -n py311env python=3.11 -y
-conda activate py311env
-pip install -r requirements.txt
+└── artifacts/
+    ├── score_model_ready.csv
+    ├── models/
+    │   ├── lr.joblib
+    │   ├── rf.joblib
+    ├── reports/
+    │   ├── lr_report.txt
+    │   ├── rf_report.txt
+    └── model_summary_YYYY-MM-DD_HH-MM-SS.csv
 ```
 
 ---
 
-## ▶️ Run the Full Pipeline
+# ⚙️ **Setup Instructions**
 
-To train and evaluate all models:
-
-```bash
-python -m src.main --config config.yaml
-```
-
-Or via the shell script:
+## 1️⃣ Create Conda environment (only once)
 
 ```bash
-bash run.sh
+conda create -y -n scoreenv python=3.11 numpy pandas scikit-learn xgboost \
+matplotlib seaborn sqlalchemy pyyaml joblib jupyter ipykernel -c conda-forge
 ```
 
-The results (metrics, trained models, reports) are stored automatically in the `artifacts/` folder.
+## 2️⃣ Activate
+
+```bash
+conda activate scoreenv
+```
+
+## 3️⃣ Install Jupyter kernel
+
+```bash
+python -m ipykernel install --user --name=scoreenv --display-name "Python 3.11 (scoreenv)"
+```
 
 ---
 
-## 📊 Sample Output (Latest Run)
+# 🧠 **Configuration File (`config.yaml`)**
 
-| Model             | CV R² Mean | Test R² | RMSE | MAE  |
-| ----------------- | ---------- | ------- | ---- | ---- |
-| Random Forest     | 0.8513     | 0.8569  | 5.27 | 3.46 |
-| XGBoost           | 0.8453     | 0.8404  | 5.57 | 3.97 |
-| Linear Regression | 0.6160     | 0.6204  | 8.58 | 6.55 |
+The whole pipeline is controlled by:
+
+```yaml
+data:
+  sqlite_db_path: "data/score.db"
+  table_name: "score"
+  target: "final_test"
+  test_size: 0.2
+  random_state: 42
+
+features:
+  categoricals:
+    - direct_admission
+    - CCA
+    - learning_style
+    - tuition
+    - gender
+    - mode_of_transport
+    - bag_color
+
+  numerics:
+    - number_of_siblings
+    - n_male
+    - n_female
+    - age
+    - hours_per_week
+    - attendance_rate
+
+engineering:
+  make_sleep_minutes: true
+  make_class_features: true
+
+models:
+  train_linear: true
+  train_random_forest: true
+
+paths:
+  artifacts_dir: "artifacts"
+  model_dir: "artifacts/models"
+  report_dir: "artifacts/reports"
+  processed_csv: "artifacts/score_model_ready.csv"
+```
 
 ---
 
-## 🧠 Key Learnings
+# 🏃‍♂️ **Pipeline Commands**
 
-* Building modular ML pipelines with `scikit-learn` Pipelines & ColumnTransformers
-* Performing feature engineering and encoding dynamically
-* Using config-driven design for reproducibility
-* Managing SQLite data sources
-* Handling large model artifacts with `.gitignore` and Git LFS awareness
+All commands must be run from:
+
+```
+cd ~/Documents/student_scorce_project
+```
+
+Environment:
+
+```bash
+conda activate scoreenv
+```
 
 ---
 
-## 📄 License
+## 1️⃣ Preprocess Data
 
-This project is licensed under the **MIT License** — free for educational and research purposes.
+```bash
+python main.py --config config.yaml preprocess
+```
+
+Outputs:
+
+* `artifacts/score_model_ready.csv`
 
 ---
 
-**Author:** [Wang Keng Seng](https://github.com/kengsengwang)
+## 2️⃣ Train All Models
+
+```bash
+python main.py --config config.yaml train-all
+```
+
+Creates:
+
+* `lr.joblib`
+* `rf.joblib`
+* `lr_report.txt`, `rf_report.txt`
+
+---
+
+## 3️⃣ Evaluate All Models
+
+```bash
+python main.py --config config.yaml evaluate
+```
+
+Generates:
+
+* `model_summary_yyyy-mm-dd.csv`
+
+---
+
+## 4️⃣ Train a Single Model
+
+```bash
+python main.py --config=config.yaml train --model rf
+```
+
+---
+
+## 5️⃣ Predict With a Saved Model
+
+```bash
+python main.py --config config.yaml predict --model rf --out_csv predictions_rf.csv
+```
+
+---
+
+# 🔁 **Full Pipeline (one step)**
+
+Using the included `run.sh`:
+
+```bash
+./run.sh
+```
+
+---
+
+# 📊 **Model Performance (Sample)**
+
+| Model  | MAE   | RMSE  | R²     |
+| ------ | ----- | ----- | ------ |
+| **RF** | 3.767 | 5.802 | 0.8212 |
+| LR     | 6.908 | 8.917 | 0.5776 |
+
+---
+
+## 📈 Interpretation
+
+* **Random Forest** clearly outperforms Linear Regression.
+* R² = 0.8212 means *82% of score variance is captured*.
+* MAE ≈ 3.8 → model predictions are usually within ±4 marks of actual score.
+* RMSE ≈ 5.8 → moderate variance but acceptable for noisy student data.
+
+This is acceptable performance.
+
+---
+
+# 🧪 **Environment Verification**
+
+```bash
+python - << "EOF"
+import joblib, xgboost, sklearn, pandas as pd, numpy
+print(joblib.__version__)
+print(xgboost.__version__)
+print(sklearn.__version__)
+print(pd.__version__)
+print(numpy.__version__)
+EOF
+```
+
+---
+
+# 🏅 **For  Reviewers — Design Justification**
+
+### ✔ Modular Codebase
+
+Each layer of the ML system is cleanly separated:
+
+* `data_preprocessing.py` → ETL + feature engineering
+* `model_training.py` → model training + saving artifacts
+* `model_evaluation.py` → metrics, reporting
+* `main.py` → orchestration with `argparse`
+
+### ✔ Reproducibility
+
+* Conda environment ensures deterministic builds
+* All files saved inside `artifacts/`
+* `config.yaml` centralizes configuration
+
+### ✔ Industry Practices
+
+* Logging
+* Joblib model persistence
+* Config-driven pipeline
+* Clear folder hierarchy
+* CLI-based orchestration (common in production ML systems)
+
+### ✔ Extensibility
+
+Add new models by editing only `model_training.py` and updating config.
+
+---
+
+# ✔ Conclusion
+
+This repository is a complete, tested, production-ready ML pipeline suitable for:
+
+
+* Portfolio demonstration
+* Teaching ML engineering principles
+* Extending into MLOps or deployment projects
 

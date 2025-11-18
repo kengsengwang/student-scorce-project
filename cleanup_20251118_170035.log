@@ -1,0 +1,93 @@
+======================================
+ Current repo structure (top level)
+======================================
+eda.ipynb
+enforce_structure.sh
+LICENSE
+README.md
+requirements.txt
+run.sh
+src
+src/__init__.py
+src/__pycache__
+src/_old_train_model.py
+src/data_loader.py
+src/data_preprocessing.py
+src/evaluate_model.py
+src/feature_engineering.py
+src/infer.py
+src/main.py
+src/model_evaluation.py
+src/model_training.py
+src/predict_model.py
+src/preprocessing.py
+src/scripts
+src/student_scorce_project
+src/train_models.py
+src/trainers.backup.py
+src/trainers.py
+src/utils.py
+
+======================================
+ Removing top-level files/folders not needed
+======================================
+  (Not found, skipping): .ipynb_checkpoints
+  (Not found, skipping): artifacts
+  (Not found, skipping): data
+  (Not found, skipping): config.yaml
+  (Not found, skipping): environment.yml
+  (Not found, skipping): predictions.csv
+  (Not found, skipping): main.py
+
+======================================
+ Removing caches and checkpoints anywhere in repo
+======================================
+  Removing all __pycache__ directories...
+  Removing all .ipynb_checkpoints directories...
+  Removing all *.pyc files...
+
+======================================
+ New repo structure (top level)
+======================================
+cleanup_20251118_170035.log
+eda.ipynb
+enforce_structure.sh
+LICENSE
+README.md
+requirements.txt
+run.sh
+src
+src/__init__.py
+src/_old_train_model.py
+src/data_loader.py
+src/data_preprocessing.py
+src/evaluate_model.py
+src/feature_engineering.py
+src/infer.py
+src/main.py
+src/model_evaluation.py
+src/model_training.py
+src/predict_model.py
+src/preprocessing.py
+src/scripts
+src/student_scorce_project
+src/train_models.py
+src/trainers.backup.py
+src/trainers.py
+src/utils.py
+
+Expected final submission layout:
+
+.github/
+src/                  (all ML pipeline .py files)
+README.md
+eda.ipynb
+requirements.txt
+run.sh
+
+Unwanted folders/files (artifacts, data, environment.yml,
+config.yaml, predictions.csv, .ipynb_checkpoints, __pycache__, *.pyc)
+have been removed.
+
+
+Do you want to git add + commit these clean-up changes now? [y/N] 

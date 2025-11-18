@@ -91,3 +91,60 @@ have been removed.
 
 
 Do you want to git add + commit these clean-up changes now? [y/N] 
+Running: git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	deleted:    .ipynb_checkpoints/README-checkpoint.md
+	deleted:    .ipynb_checkpoints/config-checkpoint.yaml
+	deleted:    .ipynb_checkpoints/eda-checkpoint.ipynb
+	deleted:    .ipynb_checkpoints/main-checkpoint.py
+	deleted:    .ipynb_checkpoints/requirements-checkpoint.txt
+	deleted:    config.yaml
+	deleted:    environment.yml
+	deleted:    main.py
+	deleted:    predictions.csv
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.github/
+	cleanup_20251118_170035.log
+	enforce_structure.sh
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Running: git add -A
+warning: in the working copy of '.github/enforce_structure.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cleanup_20251118_170035.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'enforce_structure.sh', LF will be replaced by CRLF the next time Git touches it
+
+Running: git commit
+[main 2d321ee] Clean submission structure: remove artifacts and temp files
+ 12 files changed, 297 insertions(+), 18275 deletions(-)
+ create mode 100644 .github/enforce_structure.sh
+ delete mode 100644 .ipynb_checkpoints/README-checkpoint.md
+ delete mode 100644 .ipynb_checkpoints/config-checkpoint.yaml
+ delete mode 100644 .ipynb_checkpoints/eda-checkpoint.ipynb
+ delete mode 100644 .ipynb_checkpoints/main-checkpoint.py
+ delete mode 100644 .ipynb_checkpoints/requirements-checkpoint.txt
+ create mode 100644 cleanup_20251118_170035.log
+ delete mode 100644 config.yaml
+ create mode 100644 enforce_structure.sh
+ delete mode 100644 environment.yml
+ delete mode 100644 main.py
+ delete mode 100644 predictions.csv
+
+Final git status:
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   cleanup_20251118_170035.log
+
+no changes added to commit (use "git add" and/or "git commit -a")

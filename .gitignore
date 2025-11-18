@@ -9,3 +9,6 @@ outputs/**/*.csv
 # optional local data/dbs (keep if you don't want to push data)
 data/
 *.db
+# Local helper script + logs (not part of submission)
+enforce_structure.sh
+cleanup_*.log
